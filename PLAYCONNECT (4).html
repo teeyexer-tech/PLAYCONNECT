@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayConnect - SquadLink Edition</title>
+<style>
+body{background:#0f0f1a;color:white;font-family:Arial;margin:0;padding:15px}
+h1{color:#a855f7} .card{background:#1e1e30;padding:15px;border-radius:15px;margin:10px 0}
+button{background:#a855f7;color:white;border:none;padding:10px 15px;border-radius:10px;margin:5px;cursor:pointer}
+.green{background:#22c55e} .tab{display:flex;gap:5px} .tab button{flex:1}
+input{width:95%;padding:10px;border-radius:10px;border:none;margin:5px 0}
+
+<body>
+<!-- AUDIO --!>
+<h3>🎙️ Hangout Voice Room</h3>
+<button onclick="startVoice()">🎤 Join Voice Chat</button>
+<button onclick="stopVoice()">🔇 Leave Voice</button>
+<button onclick="playSound()">🔔 Play Notification Sound</button>
+
+<audio id="notif" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script>
+let micStream = null;
+
+// 1. SOUND EFFECT - Kung mag Like / Join
+function playSound(){
+  document.getElementById('notif').play();
+  alert('Ting! Naay notification!');
+}
+
+// 2. VOICE CHAT - Discord
+async function startVoice(){
+  try{
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    alert('You have joined the Voice Chat! 🎙️ You can now hear your squad.');
+  }catch(e){
+    alert('Need to allow Mic bro!');
+  }
+}
+
+function stopVoice(){
+  if(micStream){
+    micStream.getTracks().forEach(t => t.stop());
+    alert( You leave the Voice Chat.');
+  }
+}
+
+// 3. AUTO SOUND FOR LIKE
+function likeWithSound(btn){
+  playSound();
+  let s = btn.querySelector('span');
+  s.innerText = parseInt(s.innerText) + 1;
+}
+</script>
+
+<h1>🎮 PlayConnect</h1>
+<p>Post. Watch Reels. Connect Your Squad.</p>
+
+<div class="tab">
+<button onclick="show('home')">Home</button>
+<button onclick="show('reels')">Reels</button>
+<button onclick="show('games')">Games</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="card">
+<h3>Home Feed</h3>
+<input id="postText" placeholder="What's up, squad?">
+<button onclick="post()">Post</button>
+<div id="feed"></div>
+<div class="card">
+<b>gamer_jay</b> • Online sa Roblox<br>
+<p>GG! who is going to play?</p>
+<button onclick="like(this)">❤️ Like <span>23</span></button>
+<button onclick="alert('Joined gamer_jay!')">Join Game</button>
+</div>
+</div>
+
+<!-- REELS -->
+<div id="reels" class="card hidden">
+<h3>🎬 Reels</h3>
+<div class="card">
+<p>🔥 Pro Valorant Clutch - @ace_mira</p>
+<button onclick="like(this)">❤️ Like <span>23400</span></button>
+<button onclick="alert('Comment: GG!')">💬 Comment</button>
+<button onclick="alert('Shared!')">↗️ Share</button>
+</div>
+<div class="card">
+<p>⛏️ Minecraft Build Timelapse - @Steve_Builder</p>
+<button onclick="like(this)">❤️ Like <span>1200</span></button>
+</div>
+</div>
+
+<!-- MINECRAFT -->
+<div id="mc" class="card hidden">
+<h3>⛏️ Minecraft Server</h3>
+<b style="color:#4ade80;font-size:20px">SquadCraft SMP</b>
+<p>Survival • PvP • Community</p>
+<p>Server IP:</p>
+<input id="serverIp" value="play.squadlink.gg" readonly>
+<button onclick="copyIp()">📋 Copy Link</button>
+<button class="green" onclick="joinMc()">▶ JOIN SERVER</button>
+<p id="mcStatus">Players Online: 12/20</p>
+<p>🟢 Steve_Builder - Lv 42<br>
+🟢 CreeperQueen - Lv 28<br>
+🟢 pixelKnight - Lv 35<br>
+🟢 noobSlayer99 - Lv 19</p>
+</div>
+
+<!-- GAMES -->
+<div id="games" class="card hidden">
+<h3>🎮 Connected Games</h3>
+<button onclick="toggle(this)">MLBB ✅ Connected</button><br>
+<button onclick="toggle(this)">Roblox ✅ Connected</button><br>
+<button onclick="toggle(this)">Valorant ➕ Connect</button><br>
+<button onclick="toggle(this)">CODM ➕ Connect</button><br>
+<button onclick="toggle(this)">Genshin ➕ Connect</button>
+</div>
+
+<script>
+function show(id){
+['home','reels','mc','games'].forEach(x=>{
+document.getElementById(x).classList.add('hidden')});
+document.getElementById(id).classList.remove('hidden');
+}
+function post(){
+let t=document.getElementById('postText').value;
+if(!t) return alert('Type sa bro!');
+let d=document.createElement('div');
+d.className='card'; d.innerHTML='<b>You</b><p>'+t+'</p>';
+document.getElementById('feed').prepend(d);
+document.getElementById('postText').value='';
+}
+function like(btn){
+let s=btn.querySelector('span');
+s.innerText=parseInt(s.innerText)+1;
+btn.style.background='#ef4444';
+}
+function copyIp(){
+let ip=document.getElementById('serverIp');
+ip.select(); document.execCommand('copy');
+alert('Copied: '+ip.value);
+}
+function joinMc(){
+document.getElementById('mcStatus').innerText='Connecting to play.squadlink.gg... Joined! Welcome to SquadCraft SMP!';
+alert('Welcome to SquadCraft SMP! ⛏️');
+}
+function toggle(btn){
+if(btn.innerText.includes('Connected')){btn.innerText=btn.innerText.replace('✅ Connected','➕ Connect');}
+else{btn.innerText=btn.innerText.replace('➕ Connect','✅ Connected'); alert('Connected!');}
+}
+</script>
+
+<!-- HANGOUT ROOM --!>
+<div class="card">
+<h3>🎙️ Hangout Room</h3>
+<p>Room: Squad Hangout - Minecraft World</p>
+<p>🟢 Player - Talking...</p>
+<p>🔇 Player - Muted</p>
+<p>⚪ You - Not Joined</p>
+<button>🎤 Join Voice</button>
+<button>🔇 Mute</button>
+<button>📞 Leave</button>
+</div>
+
+</body>
+</html> 
